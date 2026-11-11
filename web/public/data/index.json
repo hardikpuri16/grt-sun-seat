@@ -1,0 +1,1273 @@
+{
+ "generated_at": "2026-11-11T12:13:28+00:00",
+ "feed": {
+  "source": "mobilitydatabase",
+  "url": "https://files.mobilitydatabase.org/mdb-3150/latest.zip",
+  "downloaded_at": "2026-11-11T12:13:26+00:00",
+  "sha256": "434ebc4a25c64bc2cfd08a21bc476af35e8c22f0e0341a11ed7a620da9dbf9ec",
+  "bytes": 1866533
+ },
+ "service_start": "20261109",
+ "service_end": "20261220",
+ "timezone": "America/Toronto",
+ "routes": [
+  {
+   "route_id": "1",
+   "short_name": "1",
+   "long_name": "Queen-River",
+   "route_type": 3,
+   "file": "routes/1.json",
+   "bytes": 63730,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 100,
+     "headsigns": [
+      "Fairway Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 101,
+     "headsigns": [
+      "The Boardwalk Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "3",
+   "short_name": "3",
+   "long_name": "Ottawa South",
+   "route_type": 3,
+   "file": "routes/3.json",
+   "bytes": 30252,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 95,
+     "headsigns": [
+      "Frederick Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 95,
+     "headsigns": [
+      "Sunrise Centre Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "4",
+   "short_name": "4",
+   "long_name": "Glasgow-Margaret",
+   "route_type": 3,
+   "file": "routes/4.json",
+   "bytes": 28343,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 93,
+     "headsigns": [
+      "Frederick Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 95,
+     "headsigns": [
+      "The Boardwalk Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "5",
+   "short_name": "5",
+   "long_name": "Erb",
+   "route_type": 3,
+   "file": "routes/5.json",
+   "bytes": 67805,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 89,
+     "headsigns": [
+      "Daniel/Bloomingdale",
+      "Waterloo Public Square Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 86,
+     "headsigns": [
+      "The Boardwalk Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "6",
+   "short_name": "6",
+   "long_name": "Bridge-Courtland",
+   "route_type": 3,
+   "file": "routes/6.json",
+   "bytes": 82621,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 109,
+     "headsigns": [
+      "Conestoga Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 110,
+     "headsigns": [
+      "Fairway Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "7",
+   "short_name": "7",
+   "long_name": "King",
+   "route_type": 3,
+   "file": "routes/7.json",
+   "bytes": 58619,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 208,
+     "headsigns": [
+      "Conestoga Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 208,
+     "headsigns": [
+      "Fairway Station",
+      "Frederick Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "8",
+   "short_name": "8",
+   "long_name": "Weber",
+   "route_type": 3,
+   "file": "routes/8.json",
+   "bytes": 53257,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 142,
+     "headsigns": [
+      "University/King",
+      "Central Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 141,
+     "headsigns": [
+      "Fairway Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "9",
+   "short_name": "9",
+   "long_name": "Lakeshore",
+   "route_type": 3,
+   "file": "routes/9.json",
+   "bytes": 27132,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 105,
+     "headsigns": [
+      "Conestoga Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 106,
+     "headsigns": [
+      "University of Waterloo Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "10",
+   "short_name": "10",
+   "long_name": "Pioneer",
+   "route_type": 3,
+   "file": "routes/10.json",
+   "bytes": 35603,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 127,
+     "headsigns": [
+      "Fairway Station via Mill",
+      "A-Fairway Station via Old Carriage"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 125,
+     "headsigns": [
+      "Conestoga College via Mill",
+      "A-Conestoga College via Old Carriage"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "12",
+   "short_name": "12",
+   "long_name": "Westmount",
+   "route_type": 3,
+   "file": "routes/12.json",
+   "bytes": 49997,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 143,
+     "headsigns": [
+      "University/King"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 139,
+     "headsigns": [
+      "Fairway Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "13",
+   "short_name": "13",
+   "long_name": "Laurelwood",
+   "route_type": 3,
+   "file": "routes/13.json",
+   "bytes": 42291,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 106,
+     "headsigns": [
+      "University of Waterloo Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 107,
+     "headsigns": [
+      "The Boardwalk Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "14",
+   "short_name": "14",
+   "long_name": "Bathurst",
+   "route_type": 3,
+   "file": "routes/14.json",
+   "bytes": 8983,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 19,
+     "headsigns": [
+      "Northland/Rupert"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 19,
+     "headsigns": [
+      "Conestoga Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "16",
+   "short_name": "16",
+   "long_name": "Strasburg-Belmont",
+   "route_type": 3,
+   "file": "routes/16.json",
+   "bytes": 76829,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 138,
+     "headsigns": [
+      "Waterloo Public Square Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 136,
+     "headsigns": [
+      "Conestoga College",
+      "Ottawa/Strasburg"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "19",
+   "short_name": "19",
+   "long_name": "Hazel",
+   "route_type": 3,
+   "file": "routes/19.json",
+   "bytes": 30716,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 110,
+     "headsigns": [
+      "B-Northfield Station",
+      "A-St. Jacobs Market",
+      "Hazel/Albert"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 110,
+     "headsigns": [
+      "University of Waterloo Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "20",
+   "short_name": "20",
+   "long_name": "Victoria-Frederick",
+   "route_type": 3,
+   "file": "routes/20.json",
+   "bytes": 44411,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 108,
+     "headsigns": [
+      "Stanley Park"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 106,
+     "headsigns": [
+      "The Boardwalk Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "21",
+   "short_name": "21",
+   "long_name": "Elmira",
+   "route_type": 3,
+   "file": "routes/21.json",
+   "bytes": 28573,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 82,
+     "headsigns": [
+      "Arthur/Church"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 82,
+     "headsigns": [
+      "Conestoga Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "22",
+   "short_name": "22",
+   "long_name": "Laurentian West",
+   "route_type": 3,
+   "file": "routes/22.json",
+   "bytes": 31609,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 79,
+     "headsigns": [
+      "Block Line Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 79,
+     "headsigns": [
+      "Sunrise Centre Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "23",
+   "short_name": "23",
+   "long_name": "Idlewood",
+   "route_type": 3,
+   "file": "routes/23.json",
+   "bytes": 27053,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 92,
+     "headsigns": [
+      "Stanley Park"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 91,
+     "headsigns": [
+      "Fairway Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "26",
+   "short_name": "26",
+   "long_name": "Trillium",
+   "route_type": 3,
+   "file": "routes/26.json",
+   "bytes": 12921,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 14,
+     "headsigns": [
+      "Block Line Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 14,
+     "headsigns": [
+      "Huron Natural Area"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "27",
+   "short_name": "27",
+   "long_name": "Morrison",
+   "route_type": 3,
+   "file": "routes/27.json",
+   "bytes": 13797,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 90,
+     "headsigns": [
+      "Chicopee"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 90,
+     "headsigns": [
+      "Fairway Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "28",
+   "short_name": "28",
+   "long_name": "Franklin North",
+   "route_type": 3,
+   "file": "routes/28.json",
+   "bytes": 14280,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 83,
+     "headsigns": [
+      "Stanley Park"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 83,
+     "headsigns": [
+      "Fairway Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "29",
+   "short_name": "29",
+   "long_name": "Keats-University",
+   "route_type": 3,
+   "file": "routes/29.json",
+   "bytes": 59110,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 103,
+     "headsigns": [
+      "Conestoga Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 103,
+     "headsigns": [
+      "The Boardwalk Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "30",
+   "short_name": "30",
+   "long_name": "Ring Road",
+   "route_type": 3,
+   "file": "routes/30.json",
+   "bytes": 5698,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 105,
+     "headsigns": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "31",
+   "short_name": "31",
+   "long_name": "Columbia",
+   "route_type": 3,
+   "file": "routes/31.json",
+   "bytes": 59290,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 82,
+     "headsigns": [
+      "Conestoga Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 84,
+     "headsigns": [
+      "Columbia/Sundew",
+      "Univeristy of Waterloo Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "33",
+   "short_name": "33",
+   "long_name": "Huron",
+   "route_type": 3,
+   "file": "routes/33.json",
+   "bytes": 43419,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 84,
+     "headsigns": [
+      "Block Line Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 84,
+     "headsigns": [
+      "Sunrise Centre Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "34",
+   "short_name": "34",
+   "long_name": "Bingemans",
+   "route_type": 3,
+   "file": "routes/34.json",
+   "bytes": 15789,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 24,
+     "headsigns": [
+      "Victoria/Lackner"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 12,
+     "headsigns": [
+      "Central Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "35",
+   "short_name": "35",
+   "long_name": "Greenbrook",
+   "route_type": 3,
+   "file": "routes/35.json",
+   "bytes": 14665,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 12,
+     "headsigns": [
+      "Central Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 13,
+     "headsigns": [
+      "Sunrise Centre Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "36",
+   "short_name": "36",
+   "long_name": "Thomas Slee",
+   "route_type": 3,
+   "file": "routes/36.json",
+   "bytes": 17575,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 80,
+     "headsigns": [
+      "Conestoga College"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 79,
+     "headsigns": [
+      "Robert Ferrie/Tilts Trail"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "50",
+   "short_name": "50",
+   "long_name": "Dundas-Myers",
+   "route_type": 3,
+   "file": "routes/50.json",
+   "bytes": 47890,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 88,
+     "headsigns": [
+      "Cambridge Centre Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 86,
+     "headsigns": [
+      "Ainslie Terminal"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "51",
+   "short_name": "51",
+   "long_name": "Hespeler",
+   "route_type": 3,
+   "file": "routes/51.json",
+   "bytes": 152236,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 153,
+     "headsigns": [
+      "B-Jamieson/Cooper",
+      "A-Guelph/Fisher Mills"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 151,
+     "headsigns": [
+      "Ainslie Terminal",
+      "Cambridge Centre Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "53",
+   "short_name": "53",
+   "long_name": "Franklin",
+   "route_type": 3,
+   "file": "routes/53.json",
+   "bytes": 51389,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 89,
+     "headsigns": [
+      "Cambridge Centre Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 90,
+     "headsigns": [
+      "Ainslie Terminal"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "55",
+   "short_name": "55",
+   "long_name": "Grand Ridge",
+   "route_type": 3,
+   "file": "routes/55.json",
+   "bytes": 35177,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 88,
+     "headsigns": [
+      "Ainslie Terminal via Glenmorris",
+      "Ainslie Terminal via Churchill"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 88,
+     "headsigns": [
+      "Cedar/Grand Ridge via Churchill",
+      "Cedar/Grand Ridge via Glenmorris"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "56",
+   "short_name": "56",
+   "long_name": "Langs",
+   "route_type": 3,
+   "file": "routes/56.json",
+   "bytes": 17743,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 94,
+     "headsigns": [
+      "Preston High School"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 94,
+     "headsigns": [
+      "Cambridge Centre Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "57",
+   "short_name": "57",
+   "long_name": "Blair",
+   "route_type": 3,
+   "file": "routes/57.json",
+   "bytes": 37789,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 47,
+     "headsigns": [
+      "Ainslie Terminal"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 44,
+     "headsigns": [
+      "Conestoga College"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "58",
+   "short_name": "58",
+   "long_name": "Elgin North",
+   "route_type": 3,
+   "file": "routes/58.json",
+   "bytes": 24156,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 88,
+     "headsigns": [
+      "Cambridge Centre Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 88,
+     "headsigns": [
+      "Ainslie Terminal"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "60",
+   "short_name": "60",
+   "long_name": "Burnett",
+   "route_type": 3,
+   "file": "routes/60.json",
+   "bytes": 18391,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 56,
+     "headsigns": [
+      "Burnett/Glenvalley",
+      "Coulthard/Arthur Fach"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 56,
+     "headsigns": [
+      "Cambridge Centre Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "61",
+   "short_name": "61",
+   "long_name": "Preston",
+   "route_type": 3,
+   "file": "routes/61.json",
+   "bytes": 67436,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 121,
+     "headsigns": [
+      "Cambridge Centre Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 124,
+     "headsigns": [
+      "Conestoga College",
+      "Preston Parkway/Fountain"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "62",
+   "short_name": "62",
+   "long_name": "Speedsville",
+   "route_type": 3,
+   "file": "routes/62.json",
+   "bytes": 17862,
+   "directions": [
+    {
+     "direction_id": 1,
+     "trips": 37,
+     "headsigns": [
+      "Speedsville"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "63",
+   "short_name": "63",
+   "long_name": "Champlain",
+   "route_type": 3,
+   "file": "routes/63.json",
+   "bytes": 15931,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 84,
+     "headsigns": [
+      "Elgin/Dundas"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 84,
+     "headsigns": [
+      "Ainslie Terminal"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "65",
+   "short_name": "65",
+   "long_name": "Saginaw",
+   "route_type": 3,
+   "file": "routes/65.json",
+   "bytes": 28981,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 99,
+     "headsigns": [
+      "Coulthard/Arthur Fach",
+      "Burnett/Glenvalley"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 101,
+     "headsigns": [
+      "Cambridge Centre Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "67",
+   "short_name": "67",
+   "long_name": "Eagle-Pinebush",
+   "route_type": 3,
+   "file": "routes/67.json",
+   "bytes": 34559,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 18,
+     "headsigns": [
+      "Sportsworld Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 17,
+     "headsigns": [
+      "Cambridge Centre Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "76",
+   "short_name": "76",
+   "long_name": "Doon Mills",
+   "route_type": 3,
+   "file": "routes/76.json",
+   "bytes": 13284,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 17,
+     "headsigns": [
+      "Pioneer Park Plaza"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 17,
+     "headsigns": [
+      "Conestoga College"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "77",
+   "short_name": "77",
+   "long_name": "Wilmot",
+   "route_type": 3,
+   "file": "routes/77.json",
+   "bytes": 25987,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 17,
+     "headsigns": [
+      "The Boardwalk Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 17,
+     "headsigns": [
+      "New Hamburg"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "78",
+   "short_name": "78",
+   "long_name": "Fountain",
+   "route_type": 3,
+   "file": "routes/78.json",
+   "bytes": 10788,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 20,
+     "headsigns": [
+      "Airport"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 20,
+     "headsigns": [
+      "Sportsworld Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "91",
+   "short_name": "91",
+   "long_name": "Late Night Loop",
+   "route_type": 3,
+   "file": "routes/91.json",
+   "bytes": 15369,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 10,
+     "headsigns": [
+      "Late Night Loop"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 6,
+     "headsigns": [
+      "Late Night Loop"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "201",
+   "short_name": "201",
+   "long_name": "iXpress Fischer-Hallman",
+   "route_type": 3,
+   "file": "routes/201.json",
+   "bytes": 117256,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 166,
+     "headsigns": [
+      "Conestoga Station",
+      "University of Waterloo Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 166,
+     "headsigns": [
+      "Conestoga College",
+      "Block Line Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "202",
+   "short_name": "202",
+   "long_name": "iXpress University",
+   "route_type": 3,
+   "file": "routes/202.json",
+   "bytes": 38640,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 141,
+     "headsigns": [
+      "Conestoga Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 139,
+     "headsigns": [
+      "The Boardwalk Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "203",
+   "short_name": "203",
+   "long_name": "iXpress Maple Grove",
+   "route_type": 3,
+   "file": "routes/203.json",
+   "bytes": 67461,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 71,
+     "headsigns": [
+      "Sportsworld Station",
+      "Conestoga College"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 71,
+     "headsigns": [
+      "Cambridge Centre Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "204",
+   "short_name": "204",
+   "long_name": "iXpress Highland-Victoria",
+   "route_type": 3,
+   "file": "routes/204.json",
+   "bytes": 40009,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 130,
+     "headsigns": [
+      "Ottawa/Lackner"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 128,
+     "headsigns": [
+      "The Boardwalk Station",
+      "Central Station"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "205",
+   "short_name": "205",
+   "long_name": "iXpress Ottawa",
+   "route_type": 3,
+   "file": "routes/205.json",
+   "bytes": 26143,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 126,
+     "headsigns": [
+      "Ottawa/Lackner"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 134,
+     "headsigns": [
+      "Sunrise Centre Station",
+      "Ottawa/River"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "206",
+   "short_name": "206",
+   "long_name": "iXpress Coronation",
+   "route_type": 3,
+   "file": "routes/206.json",
+   "bytes": 94463,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 125,
+     "headsigns": [
+      "Fairway Station",
+      "Ainslie Terminal"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 124,
+     "headsigns": [
+      "Southwood/Cedar via Ainslie Terminal",
+      "Ainslie Terminal"
+     ]
+    }
+   ]
+  },
+  {
+   "route_id": "302",
+   "short_name": "302",
+   "long_name": "ION bus",
+   "route_type": 3,
+   "file": "routes/302.json",
+   "bytes": 45544,
+   "directions": [
+    {
+     "direction_id": 0,
+     "trips": 237,
+     "headsigns": [
+      "Fairway Station"
+     ]
+    },
+    {
+     "direction_id": 1,
+     "trips": 236,
+     "headsigns": [
+      "Ainslie Terminal",
+      "Sportsworld Station"
+     ]
+    }
+   ]
+  }
+ ]
+}
