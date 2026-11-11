@@ -1,0 +1,18 @@
+# Raw GTFS downloads (never commit the zip)
+data/raw/*
+!data/raw/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Vite
+node_modules/
+web/dist/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
