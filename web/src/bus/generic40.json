@@ -1,1 +1,730 @@
-{ "_note": "Phase 3: placeholder geometry, see CLAUDE.md → Bus geometry" }
+{
+ "name": "generic40 (Nova Bus LFS 40', 2-door, GRT-style layout)",
+ "length": 12.19,
+ "width": 2.59,
+ "interior_height": 2.36,
+ "side_glazing": {
+  "left": [
+   {
+    "x_start": 0.3,
+    "x_end": 1.75,
+    "sill_z": 0.85,
+    "top_z": 1.95,
+    "kind": "window"
+   },
+   {
+    "x_start": 1.85,
+    "x_end": 3.2,
+    "sill_z": 0.85,
+    "top_z": 1.9,
+    "kind": "window"
+   },
+   {
+    "x_start": 3.3,
+    "x_end": 4.65,
+    "sill_z": 0.85,
+    "top_z": 1.9,
+    "kind": "window"
+   },
+   {
+    "x_start": 4.75,
+    "x_end": 6.1,
+    "sill_z": 0.85,
+    "top_z": 1.9,
+    "kind": "window"
+   },
+   {
+    "x_start": 6.2,
+    "x_end": 7.55,
+    "sill_z": 0.85,
+    "top_z": 1.9,
+    "kind": "window"
+   },
+   {
+    "x_start": 7.65,
+    "x_end": 9.0,
+    "sill_z": 0.85,
+    "top_z": 1.9,
+    "kind": "window"
+   },
+   {
+    "x_start": 9.1,
+    "x_end": 10.45,
+    "sill_z": 0.85,
+    "top_z": 1.9,
+    "kind": "window"
+   },
+   {
+    "x_start": 10.55,
+    "x_end": 11.7,
+    "sill_z": 0.85,
+    "top_z": 1.9,
+    "kind": "window"
+   }
+  ],
+  "right": [
+   {
+    "x_start": 0.3,
+    "x_end": 1.5,
+    "sill_z": 0.25,
+    "top_z": 1.95,
+    "kind": "door"
+   },
+   {
+    "x_start": 1.6,
+    "x_end": 3.2,
+    "sill_z": 0.85,
+    "top_z": 1.9,
+    "kind": "window"
+   },
+   {
+    "x_start": 3.3,
+    "x_end": 4.65,
+    "sill_z": 0.85,
+    "top_z": 1.9,
+    "kind": "window"
+   },
+   {
+    "x_start": 4.75,
+    "x_end": 6.1,
+    "sill_z": 0.85,
+    "top_z": 1.9,
+    "kind": "window"
+   },
+   {
+    "x_start": 6.2,
+    "x_end": 6.85,
+    "sill_z": 0.85,
+    "top_z": 1.9,
+    "kind": "window"
+   },
+   {
+    "x_start": 6.95,
+    "x_end": 7.85,
+    "sill_z": 0.25,
+    "top_z": 1.95,
+    "kind": "door"
+   },
+   {
+    "x_start": 7.95,
+    "x_end": 9.0,
+    "sill_z": 0.85,
+    "top_z": 1.9,
+    "kind": "window"
+   },
+   {
+    "x_start": 9.1,
+    "x_end": 10.45,
+    "sill_z": 0.85,
+    "top_z": 1.9,
+    "kind": "window"
+   },
+   {
+    "x_start": 10.55,
+    "x_end": 11.7,
+    "sill_z": 0.85,
+    "top_z": 1.9,
+    "kind": "window"
+   }
+  ]
+ },
+ "windshield": {
+  "sill_z": 0.6,
+  "top_z": 2.25
+ },
+ "rear_window": {
+  "sill_z": 1.3,
+  "top_z": 1.9,
+  "y_start": 0.55,
+  "y_end": 2.04
+ },
+ "front_lit_rows": [
+  1
+ ],
+ "rear_lit_rows": [
+  11
+ ],
+ "seats": [
+  {
+   "id": "L1w",
+   "side": "left",
+   "row": 1,
+   "x": 2.4,
+   "d": 0.35,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.45,
+   "l": 0.43,
+   "facing": "inward",
+   "pos": "window"
+  },
+  {
+   "id": "R1w",
+   "side": "right",
+   "row": 1,
+   "x": 2.4,
+   "d": 0.35,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.45,
+   "l": 0.43,
+   "facing": "inward",
+   "pos": "window"
+  },
+  {
+   "id": "L2w",
+   "side": "left",
+   "row": 2,
+   "x": 3.3,
+   "d": 0.33,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "L2a",
+   "side": "left",
+   "row": 2,
+   "x": 3.3,
+   "d": 0.77,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "R2w",
+   "side": "right",
+   "row": 2,
+   "x": 3.3,
+   "d": 0.33,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "R2a",
+   "side": "right",
+   "row": 2,
+   "x": 3.3,
+   "d": 0.77,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "L3w",
+   "side": "left",
+   "row": 3,
+   "x": 4.05,
+   "d": 0.33,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "L3a",
+   "side": "left",
+   "row": 3,
+   "x": 4.05,
+   "d": 0.77,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "R3w",
+   "side": "right",
+   "row": 3,
+   "x": 4.05,
+   "d": 0.33,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "R3a",
+   "side": "right",
+   "row": 3,
+   "x": 4.05,
+   "d": 0.77,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "L4w",
+   "side": "left",
+   "row": 4,
+   "x": 4.8,
+   "d": 0.33,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "L4a",
+   "side": "left",
+   "row": 4,
+   "x": 4.8,
+   "d": 0.77,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "R4w",
+   "side": "right",
+   "row": 4,
+   "x": 4.8,
+   "d": 0.33,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "R4a",
+   "side": "right",
+   "row": 4,
+   "x": 4.8,
+   "d": 0.77,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "L5w",
+   "side": "left",
+   "row": 5,
+   "x": 5.55,
+   "d": 0.33,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "L5a",
+   "side": "left",
+   "row": 5,
+   "x": 5.55,
+   "d": 0.77,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "R5w",
+   "side": "right",
+   "row": 5,
+   "x": 5.55,
+   "d": 0.33,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "R5a",
+   "side": "right",
+   "row": 5,
+   "x": 5.55,
+   "d": 0.77,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "L6w",
+   "side": "left",
+   "row": 6,
+   "x": 6.3,
+   "d": 0.33,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "L6a",
+   "side": "left",
+   "row": 6,
+   "x": 6.3,
+   "d": 0.77,
+   "h_p": 1.1,
+   "floor_z": 0.0,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "L7w",
+   "side": "left",
+   "row": 7,
+   "x": 8.55,
+   "d": 0.33,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "L7a",
+   "side": "left",
+   "row": 7,
+   "x": 8.55,
+   "d": 0.77,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "R7w",
+   "side": "right",
+   "row": 7,
+   "x": 8.55,
+   "d": 0.33,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "R7a",
+   "side": "right",
+   "row": 7,
+   "x": 8.55,
+   "d": 0.77,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "L8w",
+   "side": "left",
+   "row": 8,
+   "x": 9.3,
+   "d": 0.33,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "L8a",
+   "side": "left",
+   "row": 8,
+   "x": 9.3,
+   "d": 0.77,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "R8w",
+   "side": "right",
+   "row": 8,
+   "x": 9.3,
+   "d": 0.33,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "R8a",
+   "side": "right",
+   "row": 8,
+   "x": 9.3,
+   "d": 0.77,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "L9w",
+   "side": "left",
+   "row": 9,
+   "x": 10.05,
+   "d": 0.33,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "L9a",
+   "side": "left",
+   "row": 9,
+   "x": 10.05,
+   "d": 0.77,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "R9w",
+   "side": "right",
+   "row": 9,
+   "x": 10.05,
+   "d": 0.33,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "R9a",
+   "side": "right",
+   "row": 9,
+   "x": 10.05,
+   "d": 0.77,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "L10w",
+   "side": "left",
+   "row": 10,
+   "x": 10.8,
+   "d": 0.33,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "L10a",
+   "side": "left",
+   "row": 10,
+   "x": 10.8,
+   "d": 0.77,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "R10w",
+   "side": "right",
+   "row": 10,
+   "x": 10.8,
+   "d": 0.33,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "R10a",
+   "side": "right",
+   "row": 10,
+   "x": 10.8,
+   "d": 0.77,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "B1",
+   "side": "left",
+   "row": 11,
+   "x": 11.5,
+   "d": 0.33,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  },
+  {
+   "id": "B2",
+   "side": "left",
+   "row": 11,
+   "x": 11.5,
+   "d": 0.77,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "B3",
+   "side": "left",
+   "row": 11,
+   "x": 11.5,
+   "d": 1.295,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "B4",
+   "side": "right",
+   "row": 11,
+   "x": 11.5,
+   "d": 0.77,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "aisle"
+  },
+  {
+   "id": "B5",
+   "side": "right",
+   "row": 11,
+   "x": 11.5,
+   "d": 0.33,
+   "h_p": 1.58,
+   "floor_z": 0.48,
+   "w": 0.43,
+   "l": 0.45,
+   "facing": "forward",
+   "pos": "window"
+  }
+ ],
+ "provenance": {
+  "basis": "Nova Bus LFS 40 ft, majority of the GRT fleet (est. ~190 LFS/LFS HEV vs ~62 New Flyer XD40). All z values are above the MAIN low floor.",
+  "length": {
+   "value": 12.19,
+   "src": "https://en.wikipedia.org/wiki/Nova_Bus_LFS (40 ft / 12.19 m)"
+  },
+  "width": {
+   "value": 2.59,
+   "src": "https://en.wikipedia.org/wiki/Nova_Bus_LFS (102 in)"
+  },
+  "wheelbase": {
+   "value": 6.2,
+   "src": "Nova LFS brochure / Wikipedia (244 in); used to place the doors and the raised section"
+  },
+  "interior_height": {
+   "value": 2.36,
+   "src": "https://novabus.com/?p=18 via search snippet: 93 in excluding rear axle, 74 in over rear axle"
+  },
+  "raised_floor_z": {
+   "value": 0.48,
+   "est": "93 in - 74 in interior height difference, assuming a flat ceiling"
+  },
+  "doors": {
+   "est": "front door 1.20 m wide behind the windshield, rear door 0.90 m just ahead of the rear axle; widths match the 35/47 in options in Nova spec sheets, positions estimated from the wheelbase and photos"
+  },
+  "side_glazing": {
+   "est": "sill 0.85 / top 1.90 m above floor, ~1.35 m panes, 0.10 m pillars, door glass 0.25-1.95 m; scaled from photos, NOT measured"
+  },
+  "windshield": {
+   "est": "one-piece windshield, 0.60-2.25 m above floor"
+  },
+  "rear_window": {
+   "est": "present on older GRT LFS units; 4th-gen LFS has a rear-window-delete option, so newer units may have none"
+  },
+  "seats": {
+   "est": "41 seats (Nova brochure: up to 41). Inward seats over the front wheel wells, 4 forward rows of doubles, one left-side double ahead of the rear door, raised rear section (4 rows plus a 5-seat bench). Pitch 0.75 m, seat 0.43 x 0.45 m."
+  },
+  "h_p": {
+   "value": 1.1,
+   "est": "seated shoulder/eye height above own floor (cushion about 0.43 m plus about 0.65 m)"
+  },
+  "front_lit_rows": {
+   "rule": "user rule: windshield light reaches only the first seats"
+  },
+  "rear_lit_rows": {
+   "rule": "user rule: rear window light reaches only the back bench"
+  }
+ }
+}

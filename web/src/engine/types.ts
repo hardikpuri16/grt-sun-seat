@@ -61,6 +61,8 @@ export interface GlazingSegment {
   x_end: number;
   sill_z: number;
   top_z: number;
+  /** Door glass vs fixed window (doors: no seats may sit in front of them). Default "window". */
+  kind?: "window" | "door";
 }
 
 /** Windshield or rear window. Lateral extent measured from the LEFT wall; defaults to full width. */
@@ -79,8 +81,13 @@ export interface Seat {
   x: number;
   /** Lateral distance from its own side wall inward (m). */
   d: number;
-  /** Height of the target point (seated head/shoulder) above floor (m). */
+  /** Height of the target point (seated head/shoulder) above the MAIN floor (m); includes floor_z. */
   h_p: number;
+  /** Height of this seat's floor above the main low floor (raised rear section), m. Default 0. */
+  floor_z?: number;
+  /** Footprint for drawing/validation: lateral extent (m) and longitudinal extent (m). */
+  w?: number;
+  l?: number;
   facing: "forward" | "rearward" | "inward";
   /** Used for the headline wording. Sideways wall seats count as "window". */
   pos: "window" | "aisle";

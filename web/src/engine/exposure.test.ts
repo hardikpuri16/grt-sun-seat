@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { seat, testBus } from "./__fixtures__/testBus";
-import { computeExposure, litTest } from "./exposure";
+import { computeExposure, litTest, occludersCrossed } from "./exposure";
+import { sunVectorBus } from "./frame";
 import type { Sample } from "./types";
 
 const bus = testBus();
@@ -83,7 +84,7 @@ describe("computeExposure", () => {
   }));
 
   it("heading N with sun E: right window seats lit the whole ride, left side never", () => {
-    const res = computeExposure(samples, bus, () => ({ azimuth: 90, elevation: 65 }));
+    const res = computeExposure(samples, bus, { sunFn: () => ({ azimuth: 90, elevation: 65 }) });
     const byId = new Map(res.seats.map((s) => [s.id, s]));
     expect(res.totalSeconds).toBe(60);
     expect(res.sunUpSeconds).toBe(60);
@@ -96,9 +97,48 @@ describe("computeExposure", () => {
   });
 
   it("sun below horizon: zero exposure, side null", () => {
-    const res = computeExposure(samples, bus, () => ({ azimuth: 90, elevation: -3 }));
+    const res = computeExposure(samples, bus, { sunFn: () => ({ azimuth: 90, elevation: -3 }) });
     expect(res.sunUpSeconds).toBe(0);
     expect(res.seats.every((s) => s.litSeconds === 0)).toBe(true);
     expect(res.timeline.every((t) => t.side === null)).toBe(true);
+  });
+});
+
+describe("occupancy occlusion", () => {
+  const vis = (id: string, e: number, rel: number, occ: number) => litTest(S(id), bus, e, rel, occ).vis;
+
+  it("occupancy 0 is the empty bus", () => {
+    expect(vis("L4w", 10, 90, 0)).toBe(1);
+    expect(vis("R4a", 10, 90, 0)).toBe(1);
+  });
+  it("high sun passes over heads: sun-side window seat is unaffected", () => {
+    expect(vis("R4w", 65, 90, 0.5)).toBe(1);
+    expect(vis("R4w", 10, 90, 0.5)).toBe(1); // nothing between it and its own window
+  });
+  it("low sun to an aisle seat is shaded by the window-seat passenger beside it", () => {
+    const seatA = S("R4a");
+    const v = sunVectorBus(10, 90);
+    const r = litTest(seatA, bus, 10, 90);
+    const hits = occludersCrossed(seatA, bus, { x: seatA.x, y: bus.width - seatA.d, z: seatA.h_p }, v, Infinity);
+    expect(r.lit).toBe(true);
+    expect(hits).toEqual(["R4w"]);
+    expect(vis("R4a", 10, 90, 0.5)).toBeCloseTo(0.5);
+  });
+  it("cross-aisle light: rises over far heads at 10°, crosses all three passengers at 5°", () => {
+    // at 10° the ray clears 1.3 m before the far side of the aisle: only the neighbouring aisle passenger
+    expect(vis("L4w", 10, 90, 0.5)).toBeCloseTo(0.5);
+    expect(vis("L4w", 5, 90, 0.5)).toBeCloseTo(0.125);
+    expect(vis("L4w", 5, 90, 1)).toBe(0);
+  });
+  it("computeExposure scales lit time and score by visibility", () => {
+    const low = () => ({ azimuth: 90, elevation: 5 });
+    const samples: Sample[] = [{ t: 0, dt: 60, s: 0, lat: 43.45, lon: -80.5, heading: 0, dwell: false }];
+    const empty = computeExposure(samples, bus, { sunFn: low, occupancy: 0 });
+    const half = computeExposure(samples, bus, { sunFn: low, occupancy: 0.5 });
+    const get = (r: typeof empty, id: string) => r.seats.find((s) => s.id === id)!;
+    expect(get(empty, "L4w").pctLit).toBeCloseTo(100);
+    expect(get(half, "L4w").pctLit).toBeCloseTo(12.5);
+    expect(get(half, "R4w").pctLit).toBeCloseTo(100);
+    expect(get(half, "L4w").score).toBeCloseTo(get(empty, "L4w").score * 0.125, 6);
   });
 });

@@ -3,6 +3,35 @@
 Decision log and open questions. Newest first within each section.
 
 ## Decisions
+- **2026-11-11 · Phase 3 geometry: `generic40` = Nova Bus LFS 40 ft, 2 doors.** The LFS is the GRT majority:
+  a roster snapshot lists 148 LFS + 12 LFS HEV + 62 New Flyer XD40 + older types, and 30 LFS HEVs
+  (22312–22341) were delivered in 2024. The XD40 is the Phase 7 "vehicle selection" candidate.
+  **Sourced:** length 12.19 m, width 2.59 m, wheelbase 6.20 m (244 in), interior height 2.36 m (93 in) and 1.88 m
+  (74 in) over the rear axle, door options 35/47 in, seating up to 41.
+  **Estimated (pending user measurements):** side window sill 0.85 m and top 1.90 m above the main floor,
+  ~1.35 m panes with 0.10 m pillars, door glass 0.25–1.95 m, windshield 0.60–2.25 m, rear window 1.30–1.90 m
+  (may be absent on newer units: rear-window-delete option), raised rear floor +0.48 m (93 − 74 in),
+  door positions, and the 41-seat layout. Each value is tagged in `generic40.json → provenance`.
+  - Sources: https://en.wikipedia.org/wiki/Nova_Bus_LFS ; Nova LFS Diesel/CNG brochures
+    (https://novabus.com/?p=18, https://us.novabus.com/?p=22, read via search snippets because the site returns 403);
+    https://www.cptdb.ca/wiki/index.php/Grand_River_Transit_22312-22341 ; roster mirror of the Wikipedia
+    "Grand River Transit bus fleet" article. cptdb.ca pages return 403 to automated fetches.
+  - Layout: inward seat over each front wheel well (row 1, the windshield-lit row); rows 2–5 forward doubles
+    on both sides; row 6 left double only (standing area ahead of the rear door); rows 7–10 on the raised
+    section; row 11 a 5-seat rear bench (the rear-window-lit row). Seat ids: L/R + row + w/a, bench B1–B5.
+  - `web/src/bus/validate.ts` checks bounds, glazing order and overlap, seat overlap, no window seat in front of
+    a door, d ≤ width/2, and that the lit rows exist.
+- **2026-11-11 · Occupancy occlusion (user chose option B).** Each other seat holds a seated-passenger box
+  (0.40 × 0.30 m, top 1.30 m above its floor). Every box a sun ray crosses before reaching the glass multiplies
+  that seat's exposure by (1 − occupancy), giving expected exposure. Default occupancy is 50%, adjustable;
+  0% is the empty bus. High sun clears heads. At 10° a cross-aisle ray already rises above 1.3 m by the far
+  side, so only the neighbouring passenger blocks it; at about 5° all of them do. litSeconds, pctLit, score and
+  the timeline litFrac are expected values.
+  - Route 7 to Conestoga, 2026-11-18, 3:30 pm (sun left 48 of 50 min): empty bus, left/right mean lit
+    85% / 65%; 50% occupancy, 66% / 37% → "Best: right side, window, rows 7–10". The earlier
+    "either side" came from the synthetic test bus (2.4 m ceiling, 2.0 m window tops, no raised section),
+    not the real layout.
+  - Cost: up to about 36 ms per 50-min ride with occupancy on (about 5 ms without). Fine for v1.
 - **2026-11-11 · SunCalc v2 conventions (overrides CLAUDE.md).** suncalc 2.1.4 returns **degrees**, azimuth
   already **compass (0 = N, clockwise)**, and **apparent (refraction-corrected)** altitude. CLAUDE.md's
   `(deg(az) + 180) mod 360` is for v1 and would flip N/S; `sun.ts` uses v2 values as-is. Verified against
@@ -73,7 +102,8 @@ Decision log and open questions. Newest first within each section.
   The raw GTFS zip in `data/raw/` is not.
 
 ## Open questions
-- **Low sun + empty-bus model gives "either side" too often.** Smoke test, route 7 to Conestoga on
+- ~~**Low sun + empty-bus model gives "either side" too often.**~~ Addressed by occupancy occlusion (see Decisions).
+  Original note: Smoke test, route 7 to Conestoga on
   2026-11-18 (synthetic bus): 3:30 pm departure has the sun on the left for 48 of 50 min, but at about 15°
   elevation it crosses the aisle and lights right-side seats almost as much, so the headline says
   "either side". In reality passengers on the sunny side would shade the far side. Options for Phase 3/5:
@@ -84,4 +114,6 @@ Decision log and open questions. Newest first within each section.
 - Distance along the shape uses haversine segment lengths, but the projection fraction comes from a local
   flat frame. The mismatch is far below stop-placement error; revisit only if a test needs sub-metre accuracy.
 - GTFS-RT CORS behaviour (Phase 6). The browser can't call the endpoints directly; a proxy is expected.
-- Bus geometry numbers (Phase 3): all placeholders until sourced.
+- **User measurements wanted** on a GRT LFS (note the fleet number): window sill and top height above the
+  floor, seat cushion height, raised-section step height, pillar spacing, and whether a rear window exists.
+  These replace the `est` values in `generic40.json`.
