@@ -3,6 +3,34 @@
 Decision log and open questions. Newest first within each section.
 
 ## Decisions
+- **2026-11-11 · SunCalc v2 conventions (overrides CLAUDE.md).** suncalc 2.1.4 returns **degrees**, azimuth
+  already **compass (0 = N, clockwise)**, and **apparent (refraction-corrected)** altitude. CLAUDE.md's
+  `(deg(az) + 180) mod 360` is for v1 and would flip N/S; `sun.ts` uses v2 values as-is. Verified against
+  pvlib SPA `apparent_elevation` at 29 Waterloo timestamps across seasons: max error 0.013° azimuth,
+  0.012° elevation (fixture: `pipeline/tools/sun_fixture.py`). `@types/suncalc` (v1 types) removed.
+- **2026-11-11 · Refraction:** not modelled separately (user: ignore). It comes built into SunCalc v2's altitude,
+  so the `e <= 0` cutoff is on apparent elevation.
+- **2026-11-11 · Exposure model = one ray per seat through an interior box** (L x W x H). The face the
+  ray toward the sun leaves through decides the glass: side segments, windshield, rear window, or opaque
+  roof. Depth is effectively from the sunny wall, so **low sun crosses the aisle** to the shady side.
+  - **Front/rear rule (user):** windshield light reaches only `front_lit_rows`, rear window only
+    `rear_lit_rows` (configured per bus; stands in for driver/partition/farebox blocking).
+  - **No interior obstruction otherwise:** passengers, seat backs, partitions ignored ("empty bus").
+  - One target point per seat at `h_p`; facing doesn't affect the lit test in v1.
+  - Weight = cos of incidence on the glazing face hit (side: cos e·|sin rel|; front: cos e·cos rel;
+    rear: cos e·|cos rel|). User-facing metric is % of total ride time lit (night counts as unlit time).
+- **2026-11-11 · Ride timing.** GTFS times are relative to **local noon − 12 h** on the service date
+  (correct on DST days). Departure lists for a calendar date include the previous service day's trips past
+  24:00. A ride runs from departure at the boarding stop to arrival at the alighting stop; intermediate
+  dwell counts (stationary samples). No alighting stop: end of line by default, or `minutes` mode
+  (default 30).
+- **2026-11-11 · Sampling.** Steps of at most **10 s and 10 m** (`STEP_S`, `STEP_M` in `trip.ts`), each
+  weighted by its duration, so accumulation is per unit time, not per metre. Heading = bearing of the chord
+  from s − 10 m to s + 10 m (`HEADING_HALF_WINDOW_M`), which smooths the sub-metre shape segments. A 45-min
+  route 7 ride is about 1,300 samples and takes 4–11 ms with 40 seats.
+- **2026-11-11 · Headline rules (provisional, `recommend.ts`).** No seat ≥ 5% lit → "sit anywhere". Side mean
+  scores within 10% → "either side". Otherwise the shadier side, then window or aisle by mean score, then the
+  longest run of adjacent rows within 10% of the score range from the best seat.
 - **2026-11-11 · Phase 1 feed.** GRT bus GTFS, sha256 `434ebc4a25c6…`, service **2026-11-09 → 2026-12-20**
   (only six weeks, so regenerate before it ends). Source: Mobility Database mirror `mdb-3150`
   (https://files.mobilitydatabase.org/mdb-3150/latest.zip), which re-publishes the Region's official
@@ -45,6 +73,13 @@ Decision log and open questions. Newest first within each section.
   The raw GTFS zip in `data/raw/` is not.
 
 ## Open questions
+- **Low sun + empty-bus model gives "either side" too often.** Smoke test, route 7 to Conestoga on
+  2026-11-18 (synthetic bus): 3:30 pm departure has the sun on the left for 48 of 50 min, but at about 15°
+  elevation it crosses the aisle and lights right-side seats almost as much, so the headline says
+  "either side". In reality passengers on the sunny side would shade the far side. Options for Phase 3/5:
+  discount cross-aisle light, add a seated-passenger occlusion option, or base the side call on direct
+  (same-side) light. Revisit with real geometry.
+- CLAUDE.md's Conventions section still shows the SunCalc v1 conversion; update it?
 - Feed expires 2026-12-20: do we want a scheduled refresh (e.g. weekly GitHub Action) before deploying?
 - Distance along the shape uses haversine segment lengths, but the projection fraction comes from a local
   flat frame. The mismatch is far below stop-placement error; revisit only if a test needs sub-metre accuracy.
