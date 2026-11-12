@@ -3,6 +3,58 @@
 Decision log and open questions. Newest first within each section.
 
 ## Decisions
+- **2026-11-12 · Phase 4 UI, stop-first (replaces the route-first pickers built earlier the same day).**
+  User feedback: people think "from here to there", not "route, then direction"; the boarding stop already is
+  the departure point and the direction follows from the two stops. Plain TypeScript, no framework:
+  `web/src/main.ts`, `ui/TripForm.ts` (form), `ui/BusList.ts` (bus cards), `ui/HeatMap.ts`, `ui/TimeStrip.ts`,
+  pure helpers in `ui/find.ts` and `ui/model.ts` (tested). Run with `npm --prefix web run dev`.
+  - **Flow:** From (stop name from a `<datalist>` of 1,479 names, or the stop number on the sign) → optional To
+    (only places one bus reaches) → When (Leave now / Pick a time) → route chips (all routes at the stop, on by
+    default, so the route number stays visible and filterable) → bus cards for the next departures (6 per page,
+    6 h look-ahead), each with its own seat tip → tap a card for the headline, heat map and time strip.
+  - **Places:** stops sharing a name (both sides of a street, station platforms) are one "place". Choosing From
+    and To picks patterns that visit a From stop before a To stop, which fixes the direction. A trip passing the
+    origin twice keeps the boarding with the shortest ride; without To, its first boarding.
+  - **Direct buses only** (user OK'd). No transfers; "No direct bus from X to Y" is shown instead.
+  - **No To:** the ride is scored for the first 30 min (`DEFAULT_MAX_MINUTES`). Tapping a stop tick on the time
+    strip sets To to that stop's place.
+  - **Pipeline:** new `web/public/data/stops.json` (places + per-stop lat/lon/routes, 189 KB, 43 KB gzipped) so
+    the browser can search stops without loading all 52 route files; it then loads only routes at the From stop.
+  - **Heat map:** front at the top (bus left = screen left). Seats coloured by % of ride in direct sun (expected,
+    occupancy-weighted). Buckets low < 15%, medium 15–40%, high > 40% (`LOW_MAX`, `MED_MAX`, provisional for
+    Phase 5); optional continuous ramp. Recommended seats outlined; the weighted score only ranks.
+  - **Time strip:** boarding → end of line, part after your stop dimmed; lanes show the share of each side's seats
+    lit. Stop-tick tap areas run halfway to the neighbouring ticks (max 24 px) so they never overlap.
+  - **Design rules followed (modern-web-guidance):** form inside `<search>`; datalist for the large stop list;
+    radios for the 2-way When choice; bus cards are `<label>` + radio choice cards styled with `:has(:checked)`;
+    route chips are checkboxes; `color-scheme: light dark` + `light-dark()` tokens + `<meta name=color-scheme>`
+    so native pickers theme too; tap targets ≥ 36 px (44 px on coarse pointers). Results update live as the
+    form changes (no submit button): nothing navigates, and the bus list has a `role=status` line.
+  - **URL hash** holds from, to, at, routes, bus, occupancy, colour scale.
+- **2026-11-12 · Stop search box + cobalt theme.**
+  - The native `<datalist>` popup opened offset to the left (its position is up to the browser and can't be
+    styled), so From/To use a small ARIA 1.2 combobox (`ui/Combobox.ts`): a listbox inside a
+    `position: relative` wrapper, always directly under its input. Arrow keys / Enter / Escape, pointer
+    selection, matched words highlighted, each option shows its routes. Typing a stop number offers that stop.
+  - Ranking (`searchPlaces`): all typed words must appear; names starting with the text first, then
+    word-start matches, then substrings; within a tier, places with more routes first (so "fairway" lists
+    Fairway Station first), then alphabetical. Max 8.
+  - Suggestions re-check when data finishes loading (To depends on the routes at From), without resetting a
+    highlighted option.
+  - Look: ui-ux-pro-max "Public Transit Guide" palette (cobalt #2563EB, cyan #0891B2, sun orange #EA580C, slate
+    neutrals), flat style (borders, no shadows/gradients). The skill has no pack literally named "cobalt";
+    this is its cobalt-blue transit palette. Cobalt header band with the form and detail cards overlapping it.
+    Heat colours re-tuned to match: low #dbe6fb (cool cobalt tint), medium #fbbf24, high #ea580c.
+  - **Superseded the same day by a true cobalt theme (user asked for the ui-styling skill + cobalt):** the
+    ui-styling skill's theming is the shadcn/ui CSS-variable system (background/foreground, card, popover,
+    primary, secondary, muted, accent, destructive, border, input, ring, radius) with the "New York" look
+    (hairline borders, small shadows, 3px focus rings). Applied in plain CSS: shadcn components need React +
+    Tailwind and this site is deliberately framework-free. Neither skill has a preset named "cobalt", so the
+    primary is true cobalt **#0047AB** (dark mode fill #1A56C4, text #8DB4FF) on Slate neutrals; header band
+    cobalt. Every text/background pair checked ≥ 4.5:1 (white on #0047AB is 8.4:1). Low-sun seat colour #d9e5f7.
+  - Fonts: Lexend (headings) + Public Sans (body), self-hosted via `@fontsource-variable/*` 5.3.0 (pinned)
+    rather than Google Fonts. The skill suggested Lexend Mega for headings; it's a very wide display face, so
+    regular Lexend is used instead.
 - **2026-11-11 · Phase 3 geometry: `generic40` = Nova Bus LFS 40 ft, 2 doors.** The LFS is the GRT majority:
   a roster snapshot lists 148 LFS + 12 LFS HEV + 62 New Flyer XD40 + older types, and 30 LFS HEVs
   (22312–22341) were delivered in 2024. The XD40 is the Phase 7 "vehicle selection" candidate.
@@ -89,12 +141,12 @@ Decision log and open questions. Newest first within each section.
 - **2026-11-11 · Python toolchain.** Python 3.13 via a uv-managed interpreter (`.venv`). The Homebrew
   python@3.13 build on this machine is broken (its `pyexpat` links an old system libexpat, which breaks pip),
   and the system Python 3.9 is too old for pandas 3.x. Pins: `pipeline/requirements.txt`.
-- **2026-11-11 · Web toolchain.** Vite 8.3.8, TypeScript 7.0.2, Vitest 5.1.0, suncalc 2.1.4 (+ @types/suncalc 1.9.2).
+- **2026-11-11 · Web toolchain.** Vite 8.3.8, TypeScript 7.0.2, Vitest 5.1.0, suncalc 2.1.4 (@types/suncalc later removed).
   Exact versions are enforced by `web/.npmrc` (`save-exact=true`). Node 26.12.1 locally.
   The `fsevents` install script is left blocked; it's optional (faster file watching only).
 - **2026-11-11 · Conventions (from CLAUDE.md, recorded here so changes are visible):**
-  - Degrees internally. Azimuth is a compass bearing, 0° = N, clockwise. SunCalc → compass:
-    `(deg(az) + 180) mod 360`.
+  - Degrees internally. Azimuth is a compass bearing, 0° = N, clockwise. SunCalc v2 already returns this
+    (see the SunCalc v2 entry; CLAUDE.md corrected 2026-11-12).
   - `rel = normalize(sunAz - heading)` into (-180, 180]; rel > 0 → right side, rel < 0 → left side.
   - Bus frame: x along the bus from the front (m); y inward from the relevant side wall; z above the floor.
   - Time zone America/Toronto. GTFS times may exceed 24:00:00.
@@ -109,7 +161,7 @@ Decision log and open questions. Newest first within each section.
   "either side". In reality passengers on the sunny side would shade the far side. Options for Phase 3/5:
   discount cross-aisle light, add a seated-passenger occlusion option, or base the side call on direct
   (same-side) light. Revisit with real geometry.
-- CLAUDE.md's Conventions section still shows the SunCalc v1 conversion; update it?
+- ~~CLAUDE.md's Conventions section still shows the SunCalc v1 conversion.~~ Corrected 2026-11-12.
 - Feed expires 2026-12-20: do we want a scheduled refresh (e.g. weekly GitHub Action) before deploying?
 - Distance along the shape uses haversine segment lengths, but the projection fraction comes from a local
   flat frame. The mismatch is far below stop-placement error; revisit only if a test needs sub-metre accuracy.

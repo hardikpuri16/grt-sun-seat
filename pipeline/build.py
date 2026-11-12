@@ -4,6 +4,10 @@ Outputs
 -------
 index.json            feed metadata, service date range, route list with directions
 calendar.json         {service_id: [YYYYMMDD, ...]}  (fully expanded active dates)
+stops.json            {places: [[name, [stop_id, ...]], ...] (sorted by name),
+                       stops: {stop_id: {lat, lon, routes: [route_id, ...], code?}}}
+                      Only stops some trip serves. A "place" groups stops sharing a name (two sides of a
+                      street, station platforms) for the stop search; code is given only when stop_code != stop_id.
 routes/<route_id>.json
     shapes:   {shape_id: {lat[], lon[], cum[] (m from start), hdg[] (compass deg per segment)}}
     stops:    {stop_id: {name, lat, lon}}
@@ -231,6 +235,10 @@ def build(raw: Path = RAW_DIR, out: Path = OUT_DIR, log=print) -> dict:
         r.stop_id: {"name": r.stop_name, "lat": round(float(r.stop_lat), 6), "lon": round(float(r.stop_lon), 6)}
         for r in stops.itertuples(index=False)
     }
+    stop_code = {}
+    if "stop_code" in stops.columns:
+        stop_code = {r.stop_id: r.stop_code for r in stops.itertuples(index=False) if r.stop_code and r.stop_code != r.stop_id}
+    stop_routes: dict[str, set[str]] = defaultdict(set)
 
     # stop_times -> per-trip arrays
     st["seq"] = st.stop_sequence.astype(int)
@@ -315,6 +323,8 @@ def build(raw: Path = RAW_DIR, out: Path = OUT_DIR, log=print) -> dict:
             )
             used_shapes.add(shape_id)
             used_stops.update(seq)
+            for sid in seq:
+                stop_routes[sid].add(r.route_id)
 
         doc = {
             "route_id": r.route_id,
@@ -366,6 +376,21 @@ def build(raw: Path = RAW_DIR, out: Path = OUT_DIR, log=print) -> dict:
     }
     (out / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "calendar.json").write_text(json.dumps(calendar, separators=(",", ":")) + "\n", encoding="utf-8")
+
+    places: dict[str, list[str]] = defaultdict(list)
+    stop_doc = {}
+    for sid in sorted(stop_routes, key=lambda x: (_route_sort_key(x), x)):
+        info = stop_info[sid]
+        places[info["name"]].append(sid)
+        entry = {"lat": info["lat"], "lon": info["lon"], "routes": sorted(stop_routes[sid], key=_route_sort_key)}
+        if sid in stop_code:
+            entry["code"] = stop_code[sid]
+        stop_doc[sid] = entry
+    stops_json = {"places": sorted(places.items(), key=lambda kv: kv[0].casefold()), "stops": stop_doc}
+    text = json.dumps(stops_json, separators=(",", ":"), ensure_ascii=False)
+    (out / "stops.json").write_text(text + "\n", encoding="utf-8")
+    stats["stops"] = len(stop_doc)
+    stats["places"] = len(places)
     return stats
 
 

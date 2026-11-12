@@ -67,8 +67,10 @@ README.md
 
 ## Conventions (get these right; most bugs will live here)
 - **Angles:** degrees everywhere internally. Azimuth = compass bearing, **0° = north, clockwise**
-  (90° east). SunCalc returns azimuth in radians measured from **south**, clockwise toward west, so convert:
-  `compass = (deg(suncalcAz) + 180) mod 360`. Verify against pvlib for a few timestamps.
+  (90° east). SunCalc **v2** (pinned 2.1.4) already returns degrees, azimuth as a compass bearing
+  (0° = N, clockwise) and apparent (refraction-corrected) altitude, so **no conversion** is needed.
+  (SunCalc v1 returned radians from south; the old `(deg(az) + 180) mod 360` formula applies only to v1 and
+  would flip N/S on v2.) Verified against pvlib for Waterloo timestamps across seasons.
 - **Bus heading:** bearing of travel along the shape, same compass convention.
 - **Relative sun angle:** `rel = normalize(sunAz - heading)` into (-180, 180].
   - `rel > 0` → sun on the **right** side; `rel < 0` → **left**; `|rel| < 90` → ahead; `|rel| > 90` → behind.

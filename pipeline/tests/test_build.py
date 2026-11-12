@@ -151,6 +151,17 @@ def test_build_loop_feed(loop_feed: Path, tmp_path: Path):
     assert p["headsigns"][rows["t3"][4]] == "Loop via dwell"
 
 
+def test_build_writes_stop_index(loop_feed: Path, tmp_path: Path):
+    out = tmp_path / "out"
+    build(loop_feed, out, log=lambda *_: None)
+    idx = json.loads((out / "stops.json").read_text())
+    served = {sid for _, ids in idx["places"] for sid in ids}
+    assert served == set(idx["stops"]) == {"A", "B", "C", "E"}
+    assert all(e["routes"] == ["99"] for e in idx["stops"].values())
+    names = [n for n, _ in idx["places"]]
+    assert names == sorted(names, key=str.casefold)
+
+
 def test_build_rejects_missing_shape(loop_feed: Path, tmp_path: Path):
     trips = (loop_feed / "trips.txt").read_text().replace("t3,Loop via dwell,0,L1", "t3,Loop via dwell,0,NOPE")
     (loop_feed / "trips.txt").write_text(trips)
@@ -214,6 +225,20 @@ def test_real_times_match_stop_times(real_build):
                 assert t0 + a[-1] == parse_gtfs_time(last.loc[tid, "arrival_time"])
                 checked += 1
     assert checked > 0
+
+
+def test_real_stop_index(real_build):
+    out, _ = real_build
+    idx = json.loads((out / "stops.json").read_text())
+    index = json.loads((out / "index.json").read_text())
+    route_ids = {r["route_id"] for r in index["routes"]}
+    assert len(idx["stops"]) > 2000
+    for sid, e in idx["stops"].items():
+        assert e["routes"] and set(e["routes"]) <= route_ids
+        assert 43 < e["lat"] < 44 and -81 < e["lon"] < -80
+    # each stop belongs to exactly one place
+    ids = [sid for _, group in idx["places"] for sid in group]
+    assert len(ids) == len(set(ids)) == len(idx["stops"])
 
 
 def test_real_projection_quality(real_build):
