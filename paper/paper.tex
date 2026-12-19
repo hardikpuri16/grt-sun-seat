@@ -1,0 +1,293 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+% Only core packages, so the paper builds on a minimal TinyTeX. These stand in for setspace and titlesec:
+\linespread{1.25}  % = \onehalfspacing at 12 pt
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.25ex\@plus -1ex}{1.5ex}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex\@plus -1ex}{1ex}{\normalsize\bfseries}}
+\makeatother
+\setlength{\footnotesep}{10pt}
+
+\input{numbers.tex}
+\newcommand{\tablenote}[1]{\par\smallskip\begin{minipage}{\linewidth}\footnotesize\linespread{1}\selectfont #1\end{minipage}}
+
+\title{Which Side of the Bus? Seat-Level Direct-Sun Exposure on Grand River Transit\thanks{%
+The code, the generated data and this paper are in the project repository. Transit data: Grand River Transit
+GTFS, Region of Waterloo Open Data Licence. AI use: the analysis code and a first draft of this paper were
+written with the help of an AI coding assistant (Claude); the author chose the model, checked the results and
+is responsible for the text.}}
+\author{Hardik Puri}
+\date{December 2026}
+
+\begin{document}
+\maketitle\thispagestyle{empty}
+
+\begin{abstract}\noindent
+Whether a bus seat is in the sun depends on the route's heading, the time of day and the season. We combine
+the Grand River Transit (GRT) weekday timetable with solar geometry and a ray model of a 40-ft low-floor bus to
+estimate, for every seat on each of \nTrips{} trips, the share of the ride in direct sun under open, clear
+skies. Seat choice matters most in winter. On the December solstice the typical sunny-side seat is lit for
+\sunnyWinter\% of the ride, against \shadyWinter\% on the shady side and \recWinter\% for the seats our rule
+recommends. In June the roof blocks the high sun, so exposure falls to the early morning and evening. A naive
+rule, ``sit on the side away from the sun,'' picks the same side as the full model on \naiveAll\% of trips.
+The geometry adds the choice between window and aisle, which reverses between winter and summer.
+\end{abstract}
+\medskip
+\noindent\textbf{Keywords:} public transit, solar geometry, GTFS, passenger comfort, seat choice
+
+\newpage\setcounter{page}{1}
+
+\section{Introduction}
+
+A rider boarding a city bus on a bright winter afternoon often has a few seconds to decide where to sit, and
+one side of the bus can be in full sun for the whole ride while the other stays in shade. Which side that is
+depends on where the bus is heading, the time and the date, and on most routes the bus turns many times. The
+answer is easy to state for a single straight street at a single moment, and hard to state for a real ride.
+
+It is not obvious that the choice matters, or that it needs a model. On the one hand, the sun moves slowly
+relative to a typical ride, so for most rides one side should be clearly sunnier, and a rider who knows only the
+bus's main direction and the sun's bearing could pick the shady side. On the other hand, a bus is not a flat
+plane. Its roof blocks high sun, its windows have sills and tops, low sun crosses the aisle and lights the
+``shady'' side, and seated passengers shade one another. Routes loop and double back. Whether a simple rule is
+enough, and how much a rider gains from following it, is therefore a quantitative question.
+
+We find that the side of the bus matters most in winter, when the sun is low and enters through the side
+windows for most of the day. On the December solstice the median ride that gets a side recommendation has the
+average sunny-side seat lit for \sunnyWinter\% of the ride and the average shady-side seat for \shadyWinter\%, a
+gap of \gapWinter{} percentage points. The specific seats our rule recommends are lit for a median of
+\recWinter\% of the ride. In June the sun is up for longer but stands so high that the roof blocks it for most
+of the middle of the day; the mean seat across all trips is lit for \meanSeatSummer\% of the ride in June
+against \meanSeatWinter\% in December.
+
+Our data are the full weekday timetable of GRT's \nRoutes{} bus routes, taken from the operator's General
+Transit Feed Specification (GTFS) feed \citep{gtfs,grtopendata}. Each trip is turned into a sequence of
+positions and headings every 10 seconds or 10 metres along the route's shape. At each step we compute the sun's
+position \citep{suncalc}, verified against the NREL Solar Position Algorithm \citep{reda2004} as implemented in
+pvlib \citep{pvlib}, and trace a ray from each of the bus's 41 seats toward the sun to test whether it leaves
+the bus through glass. Because the feed only covers November and December 2026, we replay the same weekday
+timetable on three reference dates (the December solstice, the March equinox and the June solstice).
+
+Three further results shape the advice a rider should get. First, the naive rule of sitting on the side away
+from the sun's time-weighted bearing picks the same side as the full model on \naiveAll\% of the trips where
+the model recommends a side. Its disagreements are concentrated in the \weakShare\% of trips where the sun
+spends roughly equal time on both sides. Second, within the shady side the better seat changes with the season.
+In June and at the equinox the aisle seat is best on most trips (\aisleSummer\% and \aisleEquinox\%), because
+high sun reaches only the window seats. In December the low sun crosses the aisle, and the shady window seat,
+furthest from the sunny wall, is best on most trips. Third, the advice for a given trip is not fixed. For the
+same trip at the same clock time, the recommended side differs between the December and June solstices on
+\flipSeason\% of trips, and in June the majority side for a route direction flips between morning and
+afternoon on \amPmFlipSummer\% of route directions.
+
+This paper makes two contributions. It gives a transparent, reproducible method for turning a standard GTFS
+feed into seat-level sun exposure, using only open data and open-source solar geometry, so the same pipeline
+can be applied to any operator that publishes GTFS. It also measures, for one mid-sized North American system,
+how much a seat choice is worth and how much of the benefit a one-line rule captures. We have not yet reviewed
+the literature on passenger thermal comfort or on in-vehicle solar gain, and we do not claim novelty relative to
+it.
+
+We view the results as an upper bound on exposure. The model assumes an open, cloudless sky, a single bus type
+whose window heights are estimated rather than measured, and the scheduled timetable. Section~\ref{sec:robust}
+shows that the side recommendation is insensitive to these assumptions, while the window-versus-aisle advice
+depends more on the assumed window heights.
+
+\section{Data}\label{sec:data}
+
+The timetable is GRT's static GTFS feed, downloaded on 11 November 2026 from the Mobility Database mirror of the
+Region of Waterloo's official feed \citep{mobilitydb}. It covers service from 9 November to 20 December 2026. We
+use the bus feed only; the ION light rail is a separate feed with a different vehicle. The feed has no
+\texttt{shape\_dist\_traveled} field, so we project each stop onto its route shape with a monotone best fit. The
+median stop lies 15.7 m from its shape and the worst 45.5 m. All scheduled times are whole minutes, so positions
+between stops carry up to a minute of timing uncertainty.
+
+Our sample is every trip that runs on Wednesday 18 November 2026, ridden end to end from its first to its last
+stop. This gives \nTrips{} trips on \nRoutes{} routes and \nPatterns{} distinct stop patterns (a route
+direction can have several). The median trip lasts \medDur{} minutes. Riders who board mid-route experience a
+part of a trip; Section~\ref{sec:limits} returns to this.
+
+The bus is a 40-ft Nova Bus LFS, which makes up most of the GRT fleet \citep{novalfs}. Its length (12.19 m),
+width (2.59 m) and interior height (2.36 m) come from published specifications. The window sills (0.85 m above
+the floor), window tops (1.90 m), door glass, windshield, rear window, raised rear floor (0.48 m) and the 41-seat
+layout are estimated from photographs and have not been measured on a GRT bus. Each value and its source is
+recorded in the repository's geometry file.
+
+\section{Method}\label{sec:method}
+
+At each time step the bus has a position and a compass heading $\theta$, the bearing of the route shape over
+a 20 m window around the current point. The sun has a compass azimuth $\alpha$ and an apparent elevation $e$.
+Steps with $e \le 0$ contribute no exposure. The sun's bearing relative to the bus is
+\begin{equation}
+  r = \operatorname{wrap}_{(-180^\circ,\,180^\circ]}(\alpha - \theta),
+\end{equation}
+so that $r > 0$ puts the sun on the bus's right and $r < 0$ on its left.
+
+For each seat we place a target point at seated shoulder height $h_p = 1.10$ m above that seat's floor and
+trace a ray from it toward the sun. The ray leaves the interior box through exactly one face: a side wall, the
+front, the rear or the roof. The seat is lit if that exit point lies on glass: inside a side window or door pane
+between its sill and top, on the windshield (front-row seats only), or on the rear window (rear bench only).
+The roof is opaque. For a seat at lateral depth $d$ from the sunny wall, the ray reaches that wall at height
+\begin{equation}
+  z = h_p + \frac{d \tan e}{|\sin r|},
+\end{equation}
+which makes the main trade-off visible: high sun ($\tan e$ large) lifts the ray above the window top unless the
+seat is next to the glass, while low sun crosses the aisle and lights seats on the shady side.
+
+Seated passengers are boxes 0.40 m wide, 0.30 m deep and 1.30 m tall. Each seat is occupied independently
+with probability $q$, and each occupied box the ray crosses blocks it. The seat's expected visibility is then
+$(1-q)^{n}$, where $n$ is the number of boxes crossed. We report results for an occupancy of $q = 0.5$, and
+for an empty bus ($q = 0$) as a robustness check.
+
+A seat's exposure is the expected share of ride time in direct sun, $\sum_t \text{lit}_t\, v_t\, \Delta t /
+\sum_t \Delta t$. For ranking, each lit step is also weighted by the cosine of the angle of incidence on the
+glass it passes through ($\cos e\,|\sin r|$ for a side window). The headline rule, which the public web tool
+also uses, works in three steps. If no seat is lit for at least 5\% of the ride, the sun does not matter. If the
+two sides' mean weighted scores are within 10\%, either side will do. Otherwise it recommends the shadier side,
+then window or aisle on that side, then the longest run of adjacent rows within 10\% of the best seat. As a
+benchmark we use a naive rule that needs no bus geometry: sit on the side opposite the sign of
+$\sum_t \sin r_t \cos e_t \,\Delta t$ over the sunlit part of the ride.
+
+\section{Results}\label{sec:results}
+
+\subsection{When the sun reaches the seats}
+
+Exposure peaks at different times of day in different seasons, and it is highest in winter. Figure~\ref{fig:hour}
+plots the mean seat's share of the ride in direct sun against the trip's departure hour. In December the sun is
+low all day, enters through the side windows from about 8:00 until it sets, and the mean seat is lit for
+\winterMidMin--\winterMidMax\% of rides that start between 8:00 and 15:00. In June the curve has the opposite shape. Exposure is high in the
+early morning and the evening, when the sun is low, and falls to almost zero for trips leaving around midday,
+when the sun is too high to clear the window tops. Across all trips, including those in darkness, the mean seat is
+lit for \meanSeatWinter\% of the ride in December, \meanSeatEquinox\% at the equinox and \meanSeatSummer\% in
+June, even though the sun is up for at least part of \sunUpWinter\%, \sunUpEquinox\% and \sunUpSummer\% of
+trips.
+
+\begin{figure}[p]
+  \caption{Seat exposure by departure time and season}\label{fig:hour}
+  \centering
+  \includegraphics{figures/F1_by_hour.pdf}
+  \tablenote{\textit{Note:} Mean over all 41 seats and over all weekday trips leaving their first stop in each
+  hour, of the expected share of the ride in direct sun. Each trip is ridden end to end, with 50\% seat
+  occupancy, an open and cloudless sky, and the 18 November 2026 timetable replayed on 21 December 2026,
+  20 March 2027 and 21 June 2027. Times are local clock times (Eastern Standard Time in December, Eastern
+  Daylight Time in March and June).}
+\end{figure}
+
+\subsection{How much the seat choice is worth}
+
+Table~\ref{tab:seasons} shows that choosing the right side roughly halves a rider's exposure, and that choosing
+the right seat on that side cuts it much further. On trips where the model recommends a side, the median
+sunny-side seat is lit for \sunnyWinter\% of the ride in December and the median shady-side seat for
+\shadyWinter\%. The recommended seats are lit for a median of \recWinter\%. At the equinox and in June the
+recommended seats are almost never lit (medians of \recEquinox\% and \recSummer\%), because the high sun reaches
+only the window seats on the sunny side. The model recommends a side on \sideWinter\% to \sideSummer\% of the
+trips on which any seat is lit for at least 5\% of the ride, and says ``either side'' on most of the rest.
+
+\begin{table}[p]
+  \caption{Exposure and recommendations by season}\label{tab:seasons}
+  \centering\footnotesize
+  \input{tables/T1_seasons.tex}
+  \tablenote{\textit{Note:} \nTrips{} weekday trips on \nRoutes{} GRT bus routes, each ridden end to end on
+  each date, with 50\% seat occupancy. Exposure is the expected share of the ride a seat spends in direct
+  sun. ``Sunny'' and ``shady'' side are the mean over that side's seats; ``recommended seats'' are those the
+  headline rule names (side, window or aisle, row range). Rows below the first two are for trips where the rule
+  recommends one side, except the two ``of which'' rows, which are shares of trips with a seat lit for at least
+  5\% of the ride. The naive rule sits opposite the time- and $\cos e$-weighted side the sun is on (Section~\ref{sec:method}).
+  ``pp'' is percentage points.}
+\end{table}
+
+\subsection{Where to sit within a side}
+
+The best seat within the shady side depends on the season, because the sun's elevation decides how far into the
+bus its light reaches. Figure~\ref{fig:seats} shows each seat's average exposure over all trips. Averaged over
+both directions of every route the two sides are nearly symmetric, which is expected, so the figure is about
+positions within a side. At the equinox and in June, window seats are lit roughly 1.5 to 3 times as often as
+the aisle seats beside them, because high sun reaches a seat only close to the glass. In December the gap is
+small in the low-floor section, and on the shady side the window seat, furthest from the sunny wall, is the
+better choice on most trips.
+The aisle is recommended on \aisleWinter\% of December side recommendations, against \aisleEquinox\% at the
+equinox and \aisleSummer\% in June. The two inward-facing seats over the front wheels, which also take sun through
+the windshield, are the most exposed in every season. The seats on the raised rear section are the least
+exposed, because their occupants sit 0.48 m higher relative to the same window tops.
+
+\begin{figure}[p]
+  \caption{Average exposure by seat}\label{fig:seats}
+  \centering
+  \includegraphics{figures/F2_seat_maps.pdf}
+  \tablenote{\textit{Note:} Top-down view of the modelled 40-ft Nova Bus LFS, front at the top. Each number is
+  that seat's expected share of the ride in direct sun (\%), averaged over all \nTrips{} weekday trips on the
+  given date, with 50\% occupancy; darker is more sun. The gap in the middle of the right side is the rear door;
+  rows from 8.5 m back are on the raised rear floor.}
+\end{figure}
+
+\subsection{How simple can the advice be?}
+
+A rider who knows only the sun's bearing relative to the bus gets the side right almost every time. The naive
+rule agrees with the full model on \naiveAll\% of trips with a side recommendation, and on \naiveStrong\% of
+trips where the sun is clearly on one side (a normalised sun-side signal above 0.2). The \weakShare\% of trips
+where the sun spends nearly equal time on both sides (a signal below 0.1) account for most of the disagreements;
+the agreement there is \naiveWeak\%. What the rule cannot know is which side the sun is on for a given trip.
+For the same trip at the same clock time, the recommended side differs between the December and June
+solstices on \flipSeason\% of the \nFlipSeason{} trips with a side recommendation on both dates. The majority side for a
+route direction flips between morning and afternoon trips on \amPmFlipWinter\% of route directions in December,
+\amPmFlipEquinox\% at the equinox and \amPmFlipSummer\% in June. Advice of the form ``on route X, always sit on
+the left'' would therefore be wrong for a large share of trips.
+
+\section{Robustness}\label{sec:robust}
+
+The side recommendation does not depend on how full the bus is. With an empty bus instead of half-full seats,
+the recommended side is unchanged on \occAgree\% of trips where both runs recommend a side. Occupancy matters
+mainly for whether there is a recommendation at all. In an empty bus low sun crosses the aisle unobstructed and
+lights both sides, so the model says ``either side'' on \eitherEmpty\% of trips on which some seat is lit for
+at least 5\% of the ride, against
+\eitherFull\% with half the seats taken.
+
+The geometry assumptions matter more for exposure levels than for the advice. Table~\ref{tab:sens} reruns the
+whole analysis with the window tops 0.15 m lower or higher and with the seated target point 0.10 m lower or
+higher. These are the estimated values that most affect whether high sun reaches a seat. Each variant shifts
+mean exposure by a few percentage points in every season but leaves the ordering across seasons unchanged. The
+recommended side agrees with the baseline on \sensSideMin--\sensSideMax\% of trips across the four variants.
+The window-or-aisle choice is less stable, agreeing on \sensPosMin--\sensPosMax\%, which is why the web tool
+presents within-side differences as coarse low, medium and high bands.
+
+\begin{table}[p]
+  \caption{Sensitivity to the estimated bus geometry}\label{tab:sens}
+  \centering\footnotesize
+  \IfFileExists{tables/T2_sensitivity.tex}{\input{tables/T2_sensitivity.tex}}{\textit{(sensitivity runs pending)}}
+  \tablenote{\textit{Note:} Columns (1)--(3): mean over all seats and all \nTrips{} weekday trips of the
+  expected share of the ride in direct sun, with 50\% occupancy. Columns (4)--(5): share of trip-dates with a
+  side recommendation under both the baseline and the variant on which the two agree on the side, and on the
+  window-or-aisle position. Window-top variants change all fixed side windows (not door glass). Target-height
+  variants change every seat's target point.}
+\end{table}
+
+\section{Limitations}\label{sec:limits}
+
+Four simplifications bound what these numbers mean. First, the sky is open and clear. Buildings and trees shade
+many downtown streets, and clouds remove direct sun entirely, so the exposure levels here are upper bounds;
+the side advice is still the right one on a sunny day. Second, the timetable for November is replayed on dates
+in March and June. GRT's schedules change a few times a year, but routes and their geometry change less, so we
+expect the seasonal pattern to hold while individual departure times shift. Third, each trip is ridden end to
+end. A rider on a shorter part of a looping route may face a different side than the whole-trip
+recommendation; the web tool scores the rider's actual boarding and alighting stops. Fourth, the window
+heights and seat layout are estimated from photographs, and GRT also runs New Flyer buses with different
+glazing. Measurements on a GRT bus would replace the estimates.
+
+\section{Conclusion}
+
+Which seat on a bus is in the sun is a question of solar geometry, route geometry and bus geometry, and all
+three are available from open data. For Grand River Transit's weekday timetable, the side of the bus matters
+most in winter, when the sunny side is lit for about half of a typical ride and the right seat on the shady side
+for about a tenth of it. A one-line rule based on the sun's bearing relative to the bus picks the right side almost
+every time. It still needs the trip's time and date, because the right side changes with the season and the time
+of day on most routes, and the bus's geometry is needed to choose between window and aisle. More broadly, any
+transit system that publishes GTFS can give riders the same advice at almost no cost.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

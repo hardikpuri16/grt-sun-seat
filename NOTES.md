@@ -3,6 +3,21 @@
 Decision log and open questions. Newest first within each section.
 
 ## Decisions
+- **2026-12-19 · Phase 5 validation + paper (`paper/paper.pdf`).** User chose "paper with Phase 5".
+  - **Batch:** `web/scripts/phase5.ts` (run with `node --import ./scripts/ts-resolve.mjs`, plain Node 26, no new
+    dependency) scores every weekday trip end to end, with 4,155 trips on 51 routes. **Assumptions that change results:**
+    the 2026-11-18 timetable is replayed on 2026-12-21, 2027-03-20 and 2027-06-21 (the feed only covers Nov–Dec);
+    whole trips, not stop pairs; occupancy 0 and 0.5. About 2.5 min.
+  - **Analysis:** `analysis/analyze.py` writes `paper/figures`, `paper/tables` and `paper/numbers.tex` (every
+    number in the text is a macro). Sensitivity: `analysis/make_variants.py` (window tops ±0.15 m, h_p ±0.10 m).
+  - **Findings:** the sunny vs shady side medians are 48/27% (Dec), 33/11% (Mar) and 24/6% (Jun); recommended seats 9.8/0.8/0.1%.
+    The naive "opposite the sun" rule agrees on side 97%. Aisle is best in Mar/Jun (77–82%), window in Dec (57%).
+    The side flips between Dec and Jun for the same trip in 21% of cases. Side call is stable to occupancy (99.9%)
+    and geometry (99.2–99.6%); window/aisle is less stable (89–90%).
+  - Paper builds with core LaTeX packages only: the local TinyTeX is 2025 and `tlmgr` won't install from the
+    2026 repository without a self-update.
+  - The `.venv` had lost its Python symlink and was recreated; `matplotlib` and `pymupdf` were added for the
+    analysis (not in `pipeline/requirements.txt`).
 - **2026-11-12 · Phase 4 UI, stop-first (replaces the route-first pickers built earlier the same day).**
   User feedback: people think "from here to there", not "route, then direction"; the boarding stop already is
   the departure point and the direction follows from the two stops. Plain TypeScript, no framework:
@@ -153,6 +168,12 @@ Decision log and open questions. Newest first within each section.
 - **2026-11-11 · Generated data is committed.** `web/public/data/*.json` is committed (the static site needs it).
   The raw GTFS zip in `data/raw/` is not.
 
+- **2026-11-12 · Hosting.** GitHub Pages at `hardikpuri16.github.io/grt-sun-seat/`, deployed by
+  `.github/workflows/deploy.yml` (push to main, Mondays 09:17 UTC, manual). Each run downloads the latest GTFS
+  and rebuilds `web/public/data` before testing and building; if the download fails it deploys the committed
+  data with a warning. The committed data is therefore only the local-dev/fallback copy. Built with
+  `--base=/<repo name>/`. Caveat: GitHub pauses scheduled workflows after 60 days without repo activity.
+
 ## Open questions
 - ~~**Low sun + empty-bus model gives "either side" too often.**~~ Addressed by occupancy occlusion (see Decisions).
   Original note: Smoke test, route 7 to Conestoga on
@@ -162,7 +183,7 @@ Decision log and open questions. Newest first within each section.
   discount cross-aisle light, add a seated-passenger occlusion option, or base the side call on direct
   (same-side) light. Revisit with real geometry.
 - ~~CLAUDE.md's Conventions section still shows the SunCalc v1 conversion.~~ Corrected 2026-11-12.
-- Feed expires 2026-12-20: do we want a scheduled refresh (e.g. weekly GitHub Action) before deploying?
+- ~~Feed expires 2026-12-20: scheduled refresh?~~ Resolved 2026-11-12: the Pages workflow re-downloads the feed on every deploy and weekly.
 - Distance along the shape uses haversine segment lengths, but the projection fraction comes from a local
   flat frame. The mismatch is far below stop-placement error; revisit only if a test needs sub-metre accuracy.
 - GTFS-RT CORS behaviour (Phase 6). The browser can't call the endpoints directly; a proxy is expected.

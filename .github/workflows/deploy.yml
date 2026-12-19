@@ -1,0 +1,85 @@
+# Build and publish the site to GitHub Pages.
+# Runs on every push to main, weekly (so the timetable never goes stale), and by hand from the Actions tab.
+# Each run downloads the latest GRT GTFS feed and rebuilds web/public/data; if the download fails it falls
+# back to the data committed in the repo.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * 1" # Mondays 09:17 UTC (early morning in Waterloo)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install pipeline dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Download latest GTFS feed
+        id: download
+        continue-on-error: true
+        run: python -m pipeline.download
+
+      - name: Rebuild route data
+        if: steps.download.outcome == 'success'
+        run: python -m pipeline.build
+
+      - name: Note fallback to committed data
+        if: steps.download.outcome != 'success'
+        run: echo "::warning::GTFS download failed; deploying the route data committed in the repo."
+
+      - name: Pipeline tests
+        run: python -m pytest -q
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        run: npm --prefix web ci
+
+      - name: Engine and UI tests
+        run: npm --prefix web test
+
+      - name: Build site
+        # served from https://<user>.github.io/<repo>/, so assets and data need that prefix
+        run: npm --prefix web run build -- --base=/${{ github.event.repository.name }}/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
