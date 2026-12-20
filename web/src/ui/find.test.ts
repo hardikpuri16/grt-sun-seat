@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import calendarJson from "../../public/data/calendar.json";
 import route7Json from "../../public/data/routes/7.json";
 import stopsJson from "../../public/data/stops.json";
+import { firstWednesday } from "../engine/__fixtures__/feedDate";
 import { localToUtcMs } from "../engine/time";
 import type { Calendar, PatternDoc, RouteDoc } from "../engine/types";
 import { cardTip, findLegs, placeKey, reachablePlaces, resolvePlace, routesAt, searchPlaces, type StopIndex } from "./find";
@@ -100,10 +101,10 @@ describe("findLegs", () => {
     ]); // pattern 1 ends at B; each trip once, at its first pass
     expect(legs.every((l) => l.alightIndex === null)).toBe(true);
   });
-  it("real route 7: Fairway -> Conestoga on Nov 18 afternoon", () => {
+  it("real route 7: Fairway -> Conestoga on a Wednesday afternoon", () => {
     const from = resolvePlace(idx, "Fairway Station")!;
     const to = resolvePlace(idx, "Conestoga Station")!;
-    const t0 = localToUtcMs(2026, 11, 18, 15, 0, 0);
+    const t0 = localToUtcMs(...firstWednesday(calendar), 15, 0, 0);
     const legs = findLegs([route7], calendar, from.stopIds, to.stopIds, t0, t0 + 3600e3);
     expect(legs.length).toBeGreaterThan(2);
     for (const l of legs) {

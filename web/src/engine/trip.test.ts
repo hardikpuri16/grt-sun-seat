@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import calendarJson from "../../public/data/calendar.json";
 import route7Json from "../../public/data/routes/7.json";
 import { headingAt } from "./geo";
-import { gtfsToMs, localYmd } from "./time";
+import { firstWednesday } from "./__fixtures__/feedDate";
+import { gtfsToMs, localToUtcMs, localYmd } from "./time";
 import { buildRide, departuresBetween } from "./trip";
 import type { Calendar, RouteDoc, ShapeDoc } from "./types";
 
@@ -125,7 +126,7 @@ describe("real data: route 7", () => {
   const p = doc.patterns[0]!;
   const firstStop = p.stops[0]!;
   // a Wednesday inside the feed window, 07:00-09:00 local
-  const from = Date.parse("2026-11-18T12:00:00Z");
+  const from = localToUtcMs(...firstWednesday(cal), 7, 0, 0);
   const deps = departuresBetween(doc, cal, firstStop, from, from + 2 * 3600_000);
 
   it("has departures, sorted", () => {
